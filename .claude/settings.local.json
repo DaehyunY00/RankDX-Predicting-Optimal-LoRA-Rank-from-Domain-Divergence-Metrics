@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python rankdx/utils.py)",
+      "Bash(python -c \":*)",
+      "Bash(python rankdx/divergence_metrics.py)",
+      "Bash(BASE=\"/Users/daehyunyoo/Library/CloudStorage/GoogleDrive-dhyoo970111@gmail.com/내 드라이브/rankdx\")",
+      "Bash(mkdir -p \"$BASE/scripts\" \"$BASE/notebooks\" \"$BASE/tests\" \"$BASE/results/divergence\" \"$BASE/results/checkpoints\" \"$BASE/results/figures/pareto_frontiers\")",
+      "Bash(touch \"$BASE/scripts/__init__.py\" \"$BASE/tests/__init__.py\")",
+      "Bash(\"/Users/daehyunyoo/Library/CloudStorage/GoogleDrive-dhyoo970111@gmail.com/내 드라이브/rankdx/rankdx/__init__.py\":*)"
+    ]
+  }
+}
