@@ -1,0 +1,40 @@
+{
+  "_metadata": {
+    "phase": "gpu",
+    "runtime": "local",
+    "resolved_device": "mps",
+    "seed": 42,
+    "domain_samples": 1000,
+    "reference_samples": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "generated_at": "2026-03-18T00:54:45+00:00"
+  },
+  "medical": {
+    "domain": "medical",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:54:48+00:00",
+    "embedding_distance": 0.2330334186553955,
+    "cosine_similarity": 0.7669665813446045,
+    "ppl_domain": 24.332008014678955,
+    "ppl_reference": 418.99662712669374,
+    "ppl_gap": -394.6646191120148,
+    "probe_accuracy": 1.0,
+    "probe_distance": 1.0
+  },
+  "legal": {
+    "domain": "legal",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:59:13+00:00",
+    "embedding_distance": 0.2559937834739685,
+    "cosine_similarity": 0.7440062165260315,
+    "ppl_domain": 5.589507845401764,
+    "ppl_reference": 418.99662712669374,
+    "ppl_gap": -413.40711928129195,
+    "probe_accuracy": 1.0,
+    "probe_distance": 1.0
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "_metadata": {
+    "phase": "cpu",
+    "runtime": "local",
+    "seed": 42,
+    "domain_samples": 1000,
+    "reference_samples": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "generated_at": "2026-03-18T00:42:19+00:00"
+  },
+  "medical": {
+    "domain": "medical",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:42:22+00:00",
+    "js_divergence": 0.3974019451384563,
+    "vocab_overlap": 0.17000662471016892,
+    "vocab_distance": 0.8299933752898311
+  },
+  "legal": {
+    "domain": "legal",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:42:39+00:00",
+    "js_divergence": 0.3164595668058204,
+    "vocab_overlap": 0.21728245201426297,
+    "vocab_distance": 0.782717547985737
+  },
+  "code": {
+    "domain": "code",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:42:46+00:00",
+    "js_divergence": 0.4091838915473601,
+    "vocab_overlap": 0.11194674965421854,
+    "vocab_distance": 0.8880532503457814
+  },
+  "finance": {
+    "domain": "finance",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:42:49+00:00",
+    "js_divergence": 0.35026835883286045,
+    "vocab_overlap": 0.19013568023469013,
+    "vocab_distance": 0.8098643197653099
+  },
+  "science": {
+    "domain": "science",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T00:42:52+00:00",
+    "js_divergence": 0.3452875106658898,
+    "vocab_overlap": 0.19802445907808092,
+    "vocab_distance": 0.8019755409219191
+  }
+}
