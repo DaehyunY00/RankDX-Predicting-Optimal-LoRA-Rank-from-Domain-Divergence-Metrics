@@ -36,5 +36,47 @@
     "ppl_gap": -413.40711928129195,
     "probe_accuracy": 1.0,
     "probe_distance": 1.0
+  },
+  "code": {
+    "domain": "code",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T02:19:36+00:00",
+    "embedding_distance": 0.29763609170913696,
+    "cosine_similarity": 0.702363908290863,
+    "ppl_domain": 13.347305047512055,
+    "ppl_reference": 418.99662712669374,
+    "ppl_gap": -405.6493220791817,
+    "probe_accuracy": 1.0,
+    "probe_distance": 1.0
+  },
+  "finance": {
+    "domain": "finance",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T03:36:13+00:00",
+    "embedding_distance": 0.26194268465042114,
+    "cosine_similarity": 0.7380573153495789,
+    "ppl_domain": 474.8639425468445,
+    "ppl_reference": 418.99662712669374,
+    "ppl_gap": 55.86731542015076,
+    "probe_accuracy": 1.0,
+    "probe_distance": 1.0
+  },
+  "science": {
+    "domain": "science",
+    "num_domain_texts": 1000,
+    "num_reference_texts": 1000,
+    "divergence_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "timestamp": "2026-03-18T03:41:57+00:00",
+    "embedding_distance": 0.2217389941215515,
+    "cosine_similarity": 0.7782610058784485,
+    "ppl_domain": 27.19295425128937,
+    "ppl_reference": 418.99662712669374,
+    "ppl_gap": -391.80367287540435,
+    "probe_accuracy": 1.0,
+    "probe_distance": 1.0
   }
 }

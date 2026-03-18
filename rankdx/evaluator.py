@@ -451,24 +451,18 @@ class RankDXEvaluator:
             model.eval()
 
         if domain_name == "medical":
+            def _medical_options(example: dict) -> list:
+                opts = example.get("options") or []
+                if isinstance(opts, dict):
+                    return [_normalise_text(v) for v in opts.values()]
+                return [_normalise_text(o) for o in opts]
+
             return self.evaluate_multiple_choice_dataset(
                 model,
                 tokenizer,
                 dataset,
                 question_getter=lambda example: _normalise_text(example.get("question", "")),
-                options_getter=lambda example: [
-                    _normalise_text(example.get("options", {}).get(letter, ""))
-                    if isinstance(example.get("options", {}), dict)
-                    else _normalise_text(list(example.get("options", []))[idx])
-                    for idx, letter in enumerate(["A", "B", "C", "D"])
-                    if (
-                        isinstance(example.get("options", {}), dict)
-                        and example.get("options", {}).get(letter, "")
-                    ) or (
-                        not isinstance(example.get("options", {}), dict)
-                        and idx < len(list(example.get("options", [])))
-                    )
-                ],
+                options_getter=_medical_options,
                 answer_getter=lambda example, num_options: _answer_index_to_letter(
                     example.get("answer_idx", example.get("answer", "")),
                     num_options,

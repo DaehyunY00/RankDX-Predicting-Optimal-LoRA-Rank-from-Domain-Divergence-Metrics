@@ -31,10 +31,13 @@ logger = logging.getLogger(__name__)
 try:
     from unsloth import FastLanguageModel
     from trl import SFTTrainer
-    from transformers import TrainingArguments
+    from transformers import TrainingArguments, TrainerCallback
     UNSLOTH_AVAILABLE = True
 except (ImportError, NotImplementedError):
     UNSLOTH_AVAILABLE = False
+
+    class TrainerCallback:  # type: ignore[no-redef]
+        """No-op base class when transformers is not installed."""
 
 
 # ---------------------------------------------------------------------------
@@ -65,7 +68,7 @@ def check_memory_safe(required_gb: float = 7.0) -> None:
 # Custom logging callback for per-step progress
 # ---------------------------------------------------------------------------
 
-class _ProgressCallback:
+class _ProgressCallback(TrainerCallback):
     """Lightweight HuggingFace TrainerCallback that logs step-level progress.
 
     Logs every LOG_EVERY steps: step counter, loss, GPU memory, ETA.
@@ -324,13 +327,17 @@ class QLoRATrainer:
             output_dir = "/tmp/rankdx_tmp"
             os.makedirs(output_dir, exist_ok=True)
 
+            # Detect bf16 support at runtime (A100/H100 support bf16; T4 does not)
+            _use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+            _use_fp16 = torch.cuda.is_available() and not _use_bf16
+
             training_args = TrainingArguments(
                 per_device_train_batch_size=batch_size,
                 gradient_accumulation_steps=grad_accum,
                 num_train_epochs=epochs,
                 learning_rate=lr,
-                fp16=True,
-                bf16=False,          # T4 does not support bf16
+                fp16=_use_fp16,
+                bf16=_use_bf16,
                 logging_steps=10,
                 save_strategy="no",
                 output_dir=output_dir,

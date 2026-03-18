@@ -79,7 +79,7 @@ DOMAIN_CONFIGS: Dict[str, DomainConfig] = {
         task="code_generation",
     ),
     "finance": DomainConfig(
-        train_dataset_id="FinGPT/fingpt-sentiment-train",
+        train_dataset_id="FinGPT/fingpt-fiqa-qa",
         train_split="train",
         train_config=None,
         eval_dataset_id="cais/mmlu",
@@ -140,8 +140,8 @@ TRAIN_DEFAULTS: Dict[str, Any] = {
     "warmup_ratio": 0.03,
     "lr_scheduler_type": "cosine",
     "weight_decay": 0.01,
-    "fp16": True,
-    "bf16": False,
+    "fp16": "auto",   # resolved at runtime: True on T4, False on bf16-capable GPUs
+    "bf16": "auto",   # resolved at runtime: True on A100/H100, False on T4
     "optim": "adamw_8bit",
     "logging_steps": 10,
     "save_strategy": "no",
